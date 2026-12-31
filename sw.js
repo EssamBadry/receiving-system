@@ -1,4 +1,4 @@
-const CACHE_NAME = 'receiving-sys-v3.2.2';
+const CACHE_NAME = 'receiving-sys-v3.2.3';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -1,11 +1,11 @@
-# Receiving System 3.2.2
+# Receiving System 3.2.3
 
 نظام استلام التحويلات المخزنية — **فتح الله ماركت**
 
 ## 🔗 الروابط المباشرة
 - **الموقع الرسمي (GitHub Pages):** https://essambadry.github.io/receiving-system/
 - **الموقع الإضافي (Cloudflare Pages):** https://receiving-system.pages.dev/
-- **تحميل تطبيق الأندرويد (APK v3.2.2):** https://essambadry.github.io/receiving-system/Receiving-System-3.2.2.apk
+- **تحميل تطبيق الأندرويد (APK v3.2.3):** https://essambadry.github.io/receiving-system/Receiving-System-3.2.3.apk
 - **ملف التحكم بالتحديثات الرسمية:** `version.json`
 
 ## 🚀 كيف تصدر تحديثاً رسمياً؟

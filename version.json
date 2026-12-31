@@ -1,10 +1,10 @@
 {
-  "version": "3.2.2",
-  "versionCode": 322,
-  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.2.2.apk",
-  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.2.2.apk",
+  "version": "3.2.3",
+  "versionCode": 323,
+  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.2.3.apk",
+  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.2.3.apk",
   "webUrl": "https://essambadry.github.io/receiving-system/",
-  "notes": "إزالة الإطار الأسود بالكامل من كل التقارير القابلة للطباعة وملفات PDF، وإضافة شعار فتح الله (1948) بحجم صغير بجانب عنوان فتح .... ماركت في جميع التقارير.",
+  "notes": "إصلاح فتح الطباعة والتقارير داخل تطبيق الأندرويد (تضمين محرك طباعة أبيض مرفق بالشاشة)، وإصلاح ظهور شعار 1948 بجانب فتح .... ماركت في معاينة الطباعة على الموقع والأبلكيشن.",
   "force": false,
   "releasedAt": "2026-12-31"
 }
