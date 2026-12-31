@@ -1,10 +1,10 @@
 {
-  "version": "3.2.0",
-  "versionCode": 320,
-  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.2.0.apk",
-  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.2.0.apk",
+  "version": "3.2.1",
+  "versionCode": 321,
+  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.2.1.apk",
+  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.2.1.apk",
   "webUrl": "https://essambadry.github.io/receiving-system/",
-  "notes": "حساب شريط الإشعارات وفتحة الكاميرا تلقائياً (Safe Area / WindowInsets)، إيقاف تكبير وتصغير الشاشة، وتبسيط الشاشة الرئيسية لعرض كود المستلم والفرع المستلم فقط.",
+  "notes": "تعديل الاسم إلى فتح الله ماركت، استبداله في التقارير القابلة للطباعة وملف Excel بـ (فتح .... ماركت) حفظاً للفظ الجلالة، وإزالة شارة باركود ميزان من الشاشة الرئيسية.",
   "force": false,
   "releasedAt": "2026-12-31"
 }
