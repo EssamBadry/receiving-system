@@ -1,10 +1,10 @@
-# Receiving System 3.0
+# Receiving System 3.0.5
 
 نظام استلام التحويلات المخزنية — **أسواق فتح الله ماركت**
 
 ## 🔗 الروابط المباشرة
 - **تطبيق الويب (PWA أوفلاين):** https://essambadry.github.io/receiving-system/
-- **تحميل تطبيق الأندرويد (APK):** https://essambadry.github.io/receiving-system/Receiving-System-3.0.4.apk
+- **تحميل تطبيق الأندرويد (APK v3.0.5):** https://essambadry.github.io/receiving-system/Receiving-System-3.0.5.apk
 
 ## ✨ أبرز الميزات
 - يعمل بدون إنترنت 100% (تخزين مؤقت عبر Service Worker + مكتبات محلية).
