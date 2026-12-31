@@ -1,10 +1,10 @@
 {
-  "version": "3.1.0",
-  "versionCode": 310,
-  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.1.0.apk",
-  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.1.0.apk",
+  "version": "3.2.0",
+  "versionCode": 320,
+  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.2.0.apk",
+  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.2.0.apk",
   "webUrl": "https://essambadry.github.io/receiving-system/",
-  "notes": "إضافة نظام اقتراح التحديثات الرسمية عند الاتصال بالإنترنت ومزامنة رابط التحميل تلقائيًا مع الحفاظ الكامل على العمل أوفلاين.",
+  "notes": "حساب شريط الإشعارات وفتحة الكاميرا تلقائياً (Safe Area / WindowInsets)، إيقاف تكبير وتصغير الشاشة، وتبسيط الشاشة الرئيسية لعرض كود المستلم والفرع المستلم فقط.",
   "force": false,
   "releasedAt": "2026-12-31"
 }
