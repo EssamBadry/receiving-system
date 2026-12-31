@@ -4,7 +4,7 @@
 
 ## 🔗 الروابط المباشرة
 - **تطبيق الويب (PWA أوفلاين):** https://essambadry.github.io/receiving-system/
-- **تحميل تطبيق الأندرويد (APK):** https://github.com/EssamBadry/receiving-system/releases/latest/download/Receiving-System-3.0.4.apk
+- **تحميل تطبيق الأندرويد (APK):** https://essambadry.github.io/receiving-system/Receiving-System-3.0.4.apk
 
 ## ✨ أبرز الميزات
 - يعمل بدون إنترنت 100% (تخزين مؤقت عبر Service Worker + مكتبات محلية).
