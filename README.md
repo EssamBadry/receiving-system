@@ -1,10 +1,20 @@
-# Receiving System 3.0.5
+# Receiving System 3.1.0
 
 نظام استلام التحويلات المخزنية — **أسواق فتح الله ماركت**
 
 ## 🔗 الروابط المباشرة
-- **تطبيق الويب (PWA أوفلاين):** https://essambadry.github.io/receiving-system/
-- **تحميل تطبيق الأندرويد (APK v3.0.5):** https://essambadry.github.io/receiving-system/Receiving-System-3.0.5.apk
+- **الموقع الرسمي (Cloudflare Pages):** https://receiving-system.pages.dev/
+- **الموقع الاحتياطي (GitHub Pages):** https://essambadry.github.io/receiving-system/
+- **تحميل تطبيق الأندرويد (APK v3.1.0):** https://receiving-system.pages.dev/Receiving-System-3.1.0.apk
+- **ملف التحكم بالتحديثات الرسمية:** `version.json`
+
+## 🚀 كيف تصدر تحديثاً رسمياً؟
+1. عدّل `version.json` وارفع رقم `version` و`versionCode` (مثلاً `3.2.0` و`320`) واكتب ملاحظات التحديث في `notes` (و`force: true` لو التحديث إجباري).
+2. ارفع الملفات (وملف الـ APK الجديد لو في تحديث للأندرويد).
+3. تلقائياً عند توفر إنترنت:
+   - مستخدمو **الويب PWA** يظهر لهم اقتراح التحديث (مع الحفاظ الكامل على البيانات والأرشيف).
+   - مستخدمو **تطبيق الأندرويد APK** يظهر لهم اقتراح التحديث الرسمي ويفتح رابط التحميل مباشرة.
+   - **زر تحميل الـ APK** على الموقع يتحدث تلقائياً بأحدث إصدار ورابط.
 
 ## ✨ أبرز الميزات
 - يعمل بدون إنترنت 100% (تخزين مؤقت عبر Service Worker + مكتبات محلية).

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'receiving-sys-v3.0.5';
+const CACHE_NAME = 'receiving-sys-v3.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -30,7 +30,13 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Same-origin assets: cache-first with background refresh
+  // Never cache the official update manifest so update checks are always fresh when online
+  if (url.pathname.endsWith('/version.json') || url.pathname === '/version.json') {
+    event.respondWith(fetch(req, { cache: 'no-store' }));
+    return;
+  }
+
+  // Same-origin assets: cache-first with background fill
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then(cached => {

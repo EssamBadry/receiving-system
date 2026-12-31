@@ -1,0 +1,10 @@
+{
+  "version": "3.1.0",
+  "versionCode": 310,
+  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.1.0.apk",
+  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.1.0.apk",
+  "webUrl": "https://essambadry.github.io/receiving-system/",
+  "notes": "إضافة نظام اقتراح التحديثات الرسمية عند الاتصال بالإنترنت ومزامنة رابط التحميل تلقائيًا مع الحفاظ الكامل على العمل أوفلاين.",
+  "force": false,
+  "releasedAt": "2026-12-31"
+}
