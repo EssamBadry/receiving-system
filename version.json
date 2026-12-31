@@ -1,10 +1,10 @@
 {
-  "version": "3.2.1",
-  "versionCode": 321,
-  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.2.1.apk",
-  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.2.1.apk",
+  "version": "3.2.2",
+  "versionCode": 322,
+  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.2.2.apk",
+  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.2.2.apk",
   "webUrl": "https://essambadry.github.io/receiving-system/",
-  "notes": "تعديل الاسم إلى فتح الله ماركت، استبداله في التقارير القابلة للطباعة وملف Excel بـ (فتح .... ماركت) حفظاً للفظ الجلالة، وإزالة شارة باركود ميزان من الشاشة الرئيسية.",
+  "notes": "إزالة الإطار الأسود بالكامل من كل التقارير القابلة للطباعة وملفات PDF، وإضافة شعار فتح الله (1948) بحجم صغير بجانب عنوان فتح .... ماركت في جميع التقارير.",
   "force": false,
   "releasedAt": "2026-12-31"
 }
