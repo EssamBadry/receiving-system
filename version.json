@@ -1,10 +1,10 @@
 {
-  "version": "3.3.1",
-  "versionCode": 331,
-  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.3.1.apk",
-  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.3.1.apk",
+  "version": "3.4.0",
+  "versionCode": 340,
+  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.4.0.apk",
+  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.4.0.apk",
   "webUrl": "https://essambadry.github.io/receiving-system/",
-  "notes": "إضافة تحذير تلقائي (فرعك ليس الفرع المستلم) عند رفع إذن يختلف فيه الفرع المستلم عن الفرع المختار في التطبيق، سواء في شاشة البدء أو عند إضافة إذن إضافي.",
+  "notes": "نقل اختيارات المستلم والفرع المثبّتة إلى شاشة جديدة مخصصة (شاشة الإعدادات) لتبقى الشاشة الرئيسية بسيطة، مع مزامنة تلقائية للقائمة المشتركة (directory.json) وإرسال أي إضافات جديدة لتعميمها على جميع المستخدمين.",
   "force": false,
   "releasedAt": "2027-01-01"
 }

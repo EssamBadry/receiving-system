@@ -1,4 +1,4 @@
-const CACHE_NAME = 'receiving-sys-v3.3.1';
+const CACHE_NAME = 'receiving-sys-v3.4.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -30,7 +30,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  if (url.pathname.endsWith('/version.json') || url.pathname === '/version.json') {
+  if (url.pathname.endsWith('/version.json') || url.pathname === '/version.json' || url.pathname.endsWith('/directory.json') || url.pathname === '/directory.json') {
     event.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }
