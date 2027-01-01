@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Receiving System 3.2.3</title>
+<title>Receiving System 3.3.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f97316">
 <link rel="icon" href="icon-192.png">
@@ -297,6 +297,36 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .btn.ready{animation:rp 1.6s ease-in-out infinite}
 .pchip{display:inline-block;font-size:.66rem;font-weight:700;color:var(--mut);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 .5rem;margin-inline-start:.35rem;white-space:nowrap}
 .fchip-act{background:var(--exb)!important;border-color:var(--exf)!important;color:var(--exf)!important}
+/* master directory searchable picker */
+.pkbtn{width:100%;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:.45rem;background:var(--soft);border:1px solid var(--line);border-radius:.85rem;padding:.45rem .65rem;color:var(--txt);font:inherit;text-align:right;cursor:pointer;margin-top:.35rem;transition:border-color .15s,box-shadow .15s}
+.pkbtn:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}.pkbtn:active{transform:scale(.98)}
+.pkbtn:focus-visible{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.pkbtn-txt{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.25;gap:.12rem}
+.pkbtn-main{font-weight:800;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
+.pkbtn-main.ph{color:var(--mut);font-weight:600;font-size:.8rem}
+.pkbtn-sub{font-size:.69rem;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkbtn-car{color:var(--acc);font-size:.8rem;flex:none}
+.pinrow{display:flex;align-items:center;justify-content:center;gap:.45rem;margin-top:.65rem;font-size:.76rem;font-weight:700;color:var(--mut);cursor:pointer;user-select:none}
+.pinrow input{width:1rem;height:1rem;accent-color:var(--acc);cursor:pointer;margin:0}
+.e-pick-row{display:flex;gap:.35rem;margin-top:.4rem;align-items:stretch}
+.e-pick-row .inp{margin-top:0!important;flex:1;min-width:0}
+.e-pick-btn{flex:none;width:42px;min-height:42px;padding:0;border-radius:.75rem;border:1px solid var(--line);background:var(--soft);color:var(--acc);font-size:1rem;cursor:pointer;display:grid;place-items:center}
+.e-pick-btn:active{transform:scale(.94)}
+.mp-sheet{max-width:480px;gap:.7rem;padding:1.2rem}
+.mp-list{max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:.4rem;padding-inline-end:2px}
+.mp-row{display:flex;align-items:center;justify-content:space-between;gap:.55rem;width:100%;text-align:right;background:var(--soft);border:1px solid var(--line);border-radius:.85rem;padding:.58rem .7rem;color:var(--txt);font:inherit;cursor:pointer;transition:border-color .12s,background .12s}
+.mp-row:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.mp-row.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--soft))}
+.mp-row-main{display:flex;align-items:center;gap:.55rem;min-width:0;flex:1}
+.mp-code{flex:none;min-width:52px;text-align:center;font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:.6rem;padding:.18rem .45rem}
+.mp-nm{font-size:.85rem;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.mp-tag{flex:none;font-size:.64rem;font-weight:800;color:var(--okf);background:var(--okb);border-radius:99px;padding:.05rem .45rem}
+.mp-del{flex:none;width:30px;height:30px;border:1px solid color-mix(in srgb,#ef4444 40%,transparent);background:color-mix(in srgb,#ef4444 10%,transparent);color:#f87171;border-radius:.6rem;cursor:pointer;display:grid;place-items:center;font-size:.82rem;padding:0}
+.mp-chk{flex:none;color:var(--acc);font-weight:800;font-size:1rem}
+.mp-add{background:var(--soft);border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);border-radius:1rem;padding:.8rem;display:flex;flex-direction:column;gap:.6rem}
+.mp-empty{text-align:center;padding:1.25rem .75rem;color:var(--mut);font-size:.88rem}
+.mp-cnt{font-size:.72rem;font-weight:800;color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent);border-radius:99px;padding:.1rem .55rem}
+@media(max-width:760px){.mp-sheet{padding:1.3rem .9rem calc(1.2rem + env(safe-area-inset-bottom,0px));gap:.6rem}.mp-list{max-height:54vh}.pkbtn{min-height:52px;padding:.4rem .55rem}.pkbtn-main{font-size:.82rem}.pkbtn-sub{font-size:.65rem}}
 @page{size:A4;margin:10mm;background:#fff}
 #printDoc{display:none}
 @media print{
@@ -316,7 +346,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <body>
 <div class="wrap">
  <header class="topbar">
-  <div class="flex items-center gap-3"><div class="logo"><img src="data:image/png;base64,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" alt="Receiving System"></div><div><h1>Receiving System <span class="ver">3.2.3</span></h1><p>فتح الله ماركت — استلام التحويلات المخزنية</p></div></div>
+  <div class="flex items-center gap-3"><div class="logo"><img src="data:image/png;base64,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" alt="Receiving System"></div><div><h1>Receiving System <span class="ver">3.3.0</span></h1><p>فتح الله ماركت — استلام التحويلات المخزنية</p></div></div>
   <button id="themeBtn" class="btn" onclick="setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')"></button>
  </header>
 
@@ -330,9 +360,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <label id="lblDisp" class="lbl hidden">تاريخ إذن الصرف<input id="fDisp" type="text" readonly data-pick="date" placeholder="اختر التاريخ" class="inp datefld"></label>
    <label id="lblDate" class="lbl hidden">تاريخ الاستلام<input id="fDate" type="text" readonly data-pick="date" placeholder="اختر التاريخ" class="inp datefld"></label>
    <label id="lblFrom" class="lbl hidden">الفرع الصادر<input id="fFrom" class="inp"></label>
-   <label class="lbl">كود المستلم<input id="fUser" class="inp" placeholder="اكتب كود المستلم" autocomplete="off"></label>
-   <label class="lbl">الفرع المستلم<input id="fTo" class="inp" value="فلمنج"></label>
+   <div class="lbl">كود المستلم<input id="fUser" type="hidden"><button id="fUserBtn" type="button" class="pkbtn" onclick="openMaster('user','gate')"><span class="pkbtn-txt"><span class="pkbtn-main ph">ابحث واختر</span><span class="pkbtn-sub hidden"></span></span><span class="pkbtn-car">▾</span></button></div>
+   <div class="lbl">الفرع المستلم<input id="fTo" type="hidden" value="فلمنج"><button id="fToBtn" type="button" class="pkbtn" onclick="openMaster('branch','gate')"><span class="pkbtn-txt"><span class="pkbtn-main">فلمنج</span></span><span class="pkbtn-car">▾</span></button></div>
   </div>
+  <label class="pinrow"><input id="pinPrefs" type="checkbox" checked onchange="togglePin(this.checked)"><span>📌 تثبيت المستلم والفرع للمرات القادمة</span></label>
   <div id="pList" class="chips hidden" style="margin-top:.9rem;margin-bottom:0"></div>
   <label id="dropZone" class="drop" style="margin-top:1rem">رفع ملف الإذن<small>Excel / CSV / XLS — اسحب وأفلت أو اختر أكتر من إذن مع بعض</small><input id="file" type="file" multiple accept=".xlsx,.xls,.csv,.txt" class="hidden"></label>
   <p id="gErr" style="color:#ef4444;font-size:.9rem;margin:.75rem 0 0"></p>
@@ -340,7 +371,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <button type="button" class="btn btn-sm flex-1" onclick="openArchive()">📚 الأرشيف والسجل <b id="archCount"></b></button>
    <button type="button" class="btn btn-sm flex-1" onclick="$('fileRestore').click()">📥 استرجاع نسخة</button>
   </div>
-  <a id="apkDlBtn" href="Receiving-System-3.2.3.apk" download class="btn btn-sm btn-out" style="margin-top:.55rem;width:100%;text-decoration:none">📱 تحميل تطبيق الأندرويد (APK v3.2.3)</a>
+  <a id="apkDlBtn" href="Receiving-System-3.3.0.apk" download class="btn btn-sm btn-out" style="margin-top:.55rem;width:100%;text-decoration:none">📱 تحميل تطبيق الأندرويد (APK v3.3.0)</a>
   <button type="button" class="btn btn-sm" style="margin-top:.45rem;width:100%" onclick="checkForUpdate(true)">🔄 التحقق من التحديثات الرسمية</button>
  </section>
 
@@ -403,7 +434,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    <table class="t"><thead><tr><th>م</th><th class="c-bc">الباركود الدولي</th><th>اسم الصنف</th><th><span class="dsk">الكمية المصدرة</span><span class="mob">صرف</span></th><th><span class="dsk">المستلمة</span><span class="mob">استلام</span></th><th class="c-pr">تاريخ الإنتاج</th><th class="c-ex">تاريخ الانتهاء</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="tb"></tbody></table>
   </div></div>
  </section>
- <footer class="credit">برمجة وتصميم عصام بدري · Receiving System 3.2.3</footer>
+ <footer class="credit">برمجة وتصميم عصام بدري · Receiving System 3.3.0</footer>
 </div>
 
 <div id="modeM" class="modal hidden"><div class="sheet" style="text-align:center">
@@ -476,9 +507,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <label id="eNoLbl" class="lbl">رقم الإذن<input id="eNo" class="inp" inputmode="numeric"></label>
   <label id="eDispLbl" class="lbl">تاريخ إذن الصرف<input id="eDisp" type="text" readonly data-pick="date" class="inp datefld"></label>
   <label class="lbl">تاريخ الاستلام<input id="eDate" type="text" readonly data-pick="date" class="inp datefld"></label>
-  <label class="lbl">كود المستلم<input id="eUser" class="inp" autocomplete="off"></label>
+  <div class="lbl">كود المستلم<div class="e-pick-row"><input id="eUser" class="inp" autocomplete="off"><button type="button" class="e-pick-btn" title="بحث من القائمة" onclick="openMaster('user','edit')">🔍</button></div></div>
   <label id="eFromLbl" class="lbl">الفرع الصادر<input id="eFrom" class="inp"></label>
-  <label class="lbl">الفرع المستلم<input id="eTo" class="inp"></label>
+  <div class="lbl">الفرع المستلم<div class="e-pick-row"><input id="eTo" class="inp"><button type="button" class="e-pick-btn" title="بحث من القائمة" onclick="openMaster('branch','edit')">🔍</button></div></div>
  </div>
  <label class="flex items-center gap-2 text-sm" style="background:var(--soft);border:1px solid var(--line);border-radius:.9rem;padding:.65rem .9rem">
   <input id="eNeedExp" type="checkbox" style="width:1.1rem;height:1.1rem;accent-color:var(--acc)"> الإذن يتطلب تسجيل صلاحية
@@ -541,6 +572,33 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </div></div>
 
 <div id="undoToast" class="toast hidden"><span id="toastTxt"></span><button id="toastBtn" type="button" onclick="runUndo()">تراجع</button></div>
+<div id="masterM" class="modal hidden" style="z-index:65"><div class="sheet mp-sheet">
+ <div class="flex items-center justify-between gap-2">
+  <div class="flex items-center gap-2"><h3 id="mTitle" class="text-lg font-extrabold" style="margin:0">اختيار</h3><span id="mCount" class="mp-cnt"></span></div>
+  <button type="button" class="btn btn-sm" style="min-height:34px;padding:.2rem .75rem" onclick="closeMaster()">×</button>
+ </div>
+ <div class="flex gap-2">
+  <input id="mSearch" class="inp flex-1" placeholder="ابحث بالكود أو الاسم..." autocomplete="off" oninput="renderMaster()">
+  <button type="button" class="btn btn-sm" style="flex:none" onclick="$('mSearch').value='';renderMaster();$('mSearch').focus()">مسح</button>
+ </div>
+ <button id="mAddToggle" type="button" class="btn btn-sm btn-out" style="width:100%" onclick="toggleMasterAdd()">➕ إضافة جديد</button>
+ <div id="mAddBox" class="mp-add hidden">
+  <div id="mAddUserFlds" class="grid grid-cols-2 gap-2">
+   <label class="lbl">الكود<input id="mNewCode" class="inp" inputmode="numeric" placeholder="مثال: 25400" autocomplete="off"></label>
+   <label class="lbl">الاسم<input id="mNewName" class="inp" placeholder="اسم المستلم" autocomplete="off"></label>
+  </div>
+  <div id="mAddBrFlds" class="hidden">
+   <label class="lbl">اسم الفرع<input id="mNewBr" class="inp" placeholder="اكتب اسم الفرع الجديد" autocomplete="off"></label>
+  </div>
+  <p id="mAddErr" style="color:#ef4444;font-size:.78rem;font-weight:700;margin:0"></p>
+  <div class="flex gap-2">
+   <button type="button" class="btn btn-pri btn-sm flex-1" style="min-height:40px" onclick="saveMasterNew()">حفظ واختيار</button>
+   <button type="button" class="btn btn-sm flex-1" style="min-height:40px" onclick="show('mAddBox',false)">إلغاء</button>
+  </div>
+ </div>
+ <div id="mList" class="mp-list"></div>
+</div></div>
+
 <img id="_logoWarm" src="" alt="" aria-hidden="true" decoding="sync" loading="eager" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0;z-index:-9"><div id="printDoc"></div>
 
 <script>
@@ -924,7 +982,7 @@ function setMode(v){
   needExp=v;show('modeM',false);
   if(permits.length===1){permits[0].no=$('fNo').value;permits[0].disp=$('fDisp').value;permits[0].from=$('fFrom').value}
   info={id:'sess-'+Date.now(),no:permits.map(p=>p.no).join(' + '),disp:(permits[0]||{}).disp||'',date:$('fDate').value,from:(permits[0]||{}).from||'',to:$('fTo').value,user:$('fUser').value};
-  savePref('user',info.user);savePref('to',info.to);
+  if(isPinned()){savePref('user',info.user);savePref('to',info.to)}
   openWork();persist();$('q').focus();
 }
 
@@ -950,7 +1008,7 @@ function saveEditInfo(){
   info.user=$('eUser').value.trim();
   info.to=$('eTo').value.trim();
   needExp=$('eNeedExp').checked;
-  savePref('user',info.user);savePref('to',info.to);
+  if(isPinned()){savePref('user',info.user);savePref('to',info.to)}
   items.forEach(it=>{if(it.recv!=null)evalItem(it)});
   show('editInfoM',false);
   openWork();persist();beep('ok');
@@ -967,16 +1025,39 @@ function persist(){
   }catch(e){$('saveInd').style.color='#ef4444';$('saveInd').textContent='⚠️ تعذر الحفظ التلقائي — لا تغلق التطبيق قبل الطباعة'}
 }
 function savePref(k,v){try{const p=JSON.parse(localStorage.getItem('rs-prefs')||'{}');p[k]=v;localStorage.setItem('rs-prefs',JSON.stringify(p))}catch(e){}}
+function isPinned(){try{const p=JSON.parse(localStorage.getItem('rs-prefs')||'{}');return p.pin!==false}catch(e){return true}}
+function togglePin(on){
+  savePref('pin',!!on);
+  if(on){
+    savePref('user',$('fUser').value||'');
+    savePref('to',$('fTo').value||'فلمنج');
+    toast('📌 تم تثبيت الاختيارات للمرات القادمة',false);
+  }else{
+    savePref('user','');
+    savePref('to','');
+    toast('تم إلغاء تثبيت الاختيارات',false);
+  }
+}
 function loadPrefs(){
+  let pin=true;
   try{
     const pr=JSON.parse(localStorage.getItem('rs-prefs')||'{}');
-    $('fUser').value=pr.user||'';$('fTo').value=pr.to||'فلمنج';
+    pin=pr.pin!==false;
+    if(pin){
+      $('fUser').value=pr.user||'';
+      $('fTo').value=pr.to||'فلمنج';
+    }else{
+      $('fUser').value='';
+      $('fTo').value='فلمنج';
+    }
     if(pr.tmDur>0)tm.dur=+pr.tmDur;
     if(typeof pr.quick==='boolean')quickMode=pr.quick;
     if(pr.sortBy)sortBy=pr.sortBy;
   }catch(e){$('fTo').value='فلمنج'}
+  if($('pinPrefs'))$('pinPrefs').checked=pin;
   $('sortSel').value=sortBy;
   updateQuickUI();
+  if(typeof syncGateBtns==='function')syncGateBtns();
 }
 function sessionObj(){
   return{id:info.id||('sess-'+Date.now()),t:Date.now(),info,needExp,life:lastLife,tm,permits,items:items.map(x=>{const r={...x};delete r.exp;if(Array.isArray(r.batches))r.batches=r.batches.map(b=>{const c={...b};delete c.exp;return c});return r})};
@@ -2195,12 +2276,13 @@ function printHalf(){
 }
 
 /* ---------- Modal backdrop & Escape key handling ---------- */
-['hubM','tmM','editInfoM','archM','noticeM'].forEach(id=>{
+['masterM','hubM','tmM','editInfoM','archM','noticeM'].forEach(id=>{
   $(id).addEventListener('click',e=>{if(e.target===$(id)){show(id,false);if(id==='noticeM')resumeScan()}});
 });
 $('actM').addEventListener('click',e=>{if(e.target===$('actM'))closeAct()});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
+  if(!$('masterM').classList.contains('hidden')){closeMaster();return}
   if(!$('pickM').classList.contains('hidden')){closePick();return}
   if(!$('wheelM').classList.contains('hidden')){closeWheel();return}
   if(!$('tmM').classList.contains('hidden')){show('tmM',false);return}
@@ -2224,11 +2306,183 @@ document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.pre
 document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+/* ---------- Master Receivers & Branches Directory (Offline) ---------- */
+const MASTER_USERS=[["605","عماد على عطيه حماد"],["665","السيد فاروق محمد"],["737","احمد زكى محمد حافظ"],["774","اسلام احمد فؤاد اسماعيل"],["782","محمد جمال سعد سعدون"],["880","محمود احمد عبد الدايم حسين"],["964","محمود حسن عابد"],["1121","مصطفى محمود عز الدين طه"],["1180","جمال السيد مدنى مكى"],["1251","احمد محمد المغاورى احمد"],["1420","احمد يوسف عطيه على يوسف"],["1465","مصطفى ابراهيم عبد العال محمد"],["1470","احمد محمد نبيل محمد"],["1476","احمد دسوقى محمود عبد الرحيم"],["1607","سعيد عبد الله محمد موسى"],["1631","ابراهيم عبد الغفار ابراهيم السيد"],["1640","محمد احمد محمد محمد الشريف"],["1779","محمد سعيد محمد محمد سليمان"],["1900","محمد فتحى محمد قبيصى"],["1904","محمد السيد مهلل حسنين"],["1969","احمد محمد عبد الله محمد البهى"],["1978","محمد حسن عطيه حسن"],["1981","محمد السيد الششتاوى سلطان"],["2168","مصطفى ابراهيم مصطفى ابراهيم"],["2207","احمد محمد مصطفى حنفى"],["2235","على خميس الخضيرى عبد الرسول"],["2255","عبد الله طه عبد الله عبد الهادى"],["2266","حسام ابو السعود محمد اسماعيل"],["2269","محمد شريف حلمى حسن حسنين"],["2272","محمد الحسن انور السيد"],["2273","مصطفى احمد محمد جاب الله"],["2277","محمد احمد محمد احمد عبد الرازق"],["2339","احمد فتوح عبد الله على"],["2399","شريف عبد المنعم السيد احمد"],["2406","احمد محمد مصطفى ابو السعود"],["2468","احمد ابراهيم عبد الله حسين"],["2483","اسلام محمد كامل على"],["2619","اشرف احمد علي حسن كساب"],["2621","سامح محب بسيونى سليمان"],["2703","سنوسى عبد العاطى سنوسى حبيب"],["2898","احمد مصطفى احمد الدسوقى"],["3015","محمد جمال عبد الحكيم على"],["3077","ماهر فكيه رمضان عبد الله"],["3114","علاء ابراهيم عبد اللطيف عبد الحميد"],["3179","على محروس غريب عبد الفتاح"],["3186","احمد عيد محمود احمد"],["3291","ايهاب عبد النبى عبد الخالق قرقور"],["3294","ابراهيم طارق ابراهيم عبد المنعم"],["3589","مؤمن يحيى عبد الرحمن محمد"],["3610","احمد صبرى سعد حسن"],["3615","اسامه محمد محمد على"],["3620","رفقى حسين رجب احمد"],["3673","حسام محمد السيد احمد"],["3694","فتحى محمد محمد احمد"],["3701","رفعت على زينهم محمد"],["3711","محمد سمير محمد محمد"],["3750","ايهاب احمد ابو المجد سنجر"],["3756","طارق احمد عبد السلام محمد"],["3757","هانى عطا الله وهيب ميساك"],["3764","ايهاب جابر محمد احمد طايل"],["4008","محمد مسعد سليمان محمد"],["4088","احمد عادل ربيع عبد اللطيف عجور"],["4133","احمد محمد اسامه السيد"],["4144","خالد عزت مامون ابراهيم الشوربجى"],["4164","جهاد عزت عبد العزيز العتره"],["4171","شريف محمد امين الصواف"],["4285","محمد السيد شحاته رجب"],["4409","محمد حسن عابد حماد"],["4565","محمد عبد المحسن فهيد المرشدى"],["4605","احمد سعد عبد الحميد شحاته"],["4808","محمد جمال حامد ابراهيم"],["5193","محمود محمد محمود على الأسكندرانى"],["5280","احمد سامى احمد حسن العطار"],["5719","جابر سمير جابر السيد خير الله"],["5777","محمد فوزى عبد الغفار علوان"],["5918","على محمد جمعه محمد هليل"],["6023","احمد محمد احمد مصطفى"],["6140","محمد احمد سعد احمد على"],["6160","رامى محمد على السيد موسى"],["6173","محمد عباس حموده عباس"],["6212","احمد سعيد ابراهيم عباس"],["6217","وليد محمد محمود عامر"],["6294","نبيل محمد احمد عبد الحميد"],["6373","احمد ابراهيم مصطفى بكر محمد"],["7148","احمد محمد محمود ابراهيم"],["7229","السيد مسعد محمد محمد ابوعيشه"],["7233","محمود احمد علي السبع"],["7492","رمضان قاسم رمضان عبد العزيز"],["7517","محمود صالح منصور صالح ابو قدير"],["7595","محمد احمد الصادق سليم"],["7659","احمد هشام مرسى على احمد"],["7706","محمد على رمضان ابو العلا"],["8020","محمد خالد طه سيد احمد بسيونى"],["8042","محمد احمد ابو شبانه احمد"],["8322","السيد احمد السيد ابراهيم"],["8512","وليد سامى محمد احمد"],["8513","احمد السيد محمد محمد شعبان"],["8628","عمرو محمد الامين على عمر"],["8652","عبد الفتاح ابراهيم العوضي عبد العزيز"],["8924","اسحاق ابراهيم عطيه ابراهيم"],["8943","محمد مرسى عبد الرؤوف مرسى"],["8994","على السيد محمد على"],["9058","محمد السيد محمد عرفات"],["9096","احمد طلعت عبد السلام محمد حسن"],["9143","اسلام السيد عبد الحميد عبد الفتاح"],["9156","محمد ابراهيم عبد الرازق ابو زهرة"],["9164","احمد السيد محمد على"],["9208","ابراهيم محمد محمد ابو الخير"],["9210","مؤمن احمد صبحي عشماوي"],["9211","محمد عمران طاهر بدران"],["9261","احمد عوض عبده محمد سلطان"],["9296","احمد محمد احمد محمد محمد حسين"],["9369","محمد ممدوح محمد عبد الوهاب"],["9372","يوسف مصطفى عطيه ابراهيم"],["9374","محمود احمد سيد محمد عبد الباسط"],["9404","محمد فتحى رمضان راشد"],["9412","محمود احمد عبد الحميد موسى"],["9461","اسلام جابر ناجى ابراهيم"],["9480","عمرو اشرف مختار محمد عبده"],["9579","جابر ممدوح جابر السيد"],["9624","محمد مصطفى محمد سعيد سالم"],["9627","هشام حسنى محمود عبد المحسن"],["9643","اسلام اسماعيل احمد ابو عصر"],["9723","احمد مغازى عبد الحكيم عوض"],["9742","طارق محمد كمال الدين موسى"],["9749","ابراهيم فارس محمد بسيونى"],["9811","طارق سعيد ثروت السيد"],["9820","اسلام سعيد محمد مقلد"],["9836","عبد الله محمد عبد الماجد محمد نور"],["9843","محمد فتحى عبد الله حسن عبد الله"],["9853","اسلام عيد عباس"],["9858","محمد ابراهيم ابراهيم جاد"],["9876","عبد الرحمن فارس احمد كمال الدين محمد"],["9909","عبد الرحمن كامل محمد فهيم عبد الفتاح"],["9936","عمر احمد محمود احمد"],["9952","محمود محمد عبد العاطي عبد الرحمن"],["9954","ابراهيم محمد ابراهيم خليل"],["9972","احمد ياسر محى الدين عمار"],["10033","احمد على احمد عمر"],["10080","سامح يحيى محمد عبد المطلب"],["10081","محمود مدحت حافظ احمد"],["10112","مصطفى مجدى محمود على"],["10123","محمد فتحى فتحى على"],["10171","مصطفى عادل عوض ابراهيم"],["10182","محمد احمد عبد الله السيد"],["10208","محمد السيد مصطفى على"],["10268","اكرم محمد احمد محمد عليوى"],["10348","عماد الدين عمر سليمان عمر"],["10358","محمد فتحى السيد محمد"],["10376","محمد سعيد كمال جلال"],["10426","ابو زيد عبد الحفيظ محمد ابو زيد"],["10432","عمر فاضل احمد محمود"],["10443","محمد السيد قطب محمد"],["10510","محمد احمد محمود الشاذلى"],["10537","محمد حمدى اسماعيل السيد"],["10589","عبد الرحمن احمد عادل محمد على"],["10693","احمد عبد الصبور احمد عبد الدايم"],["10739","ابراهيم عبده محمد ابراهيم"],["10794","احمد حماده إسماعيل شعبان"],["10865","على حمدى عبدالله سلطان"],["10893","احمد محمد احمد خضير"],["11000","ابراهيم عادل احمد السيد"],["11030","اسلام محمد عبد العظيم على"],["11087","باسم منصور علي عبدالله"],["11122","احمد عبد الراضي يونس على"],["11173","احمد جمال الدين جابر احمد"],["11254","مصطفى محمد محمد عبد الله"],["11488","محمود محمد عبد الحميد الطناني"],["11506","محمود السيد اسماعيل السيد"],["11507","عبدالرحمن محمد رضوان محمد"],["11622","احمد رأفت نعيم محمود"],["11624","احمد محمد كامل عبد الرؤوف"],["11695","محمد سعيد ابراهيم عبدالعاطي"],["11700","محمود الشحات محمود بحيري"],["11715","عماد عبد النبى حسن حلوسه"],["11739","وسام محمد محمد بخيت"],["11753","محمود كمال محمود غانم"],["11819","حسام سعيد عبد اللاه سليمان"],["11833","عبدالرحمن صلاح جادالرب ابوالعلا"],["11853","محمد سعيد مختار عثمان"],["11854","عبدالله مصطفي بهيج زيد"],["12075","حسن السيد عبد الرحمن على"],["12080","على علاء على خليل"],["12158","احمد حسنين محمد حسنين"],["12198","عبد الحميد سيد عبد الحميد حسن"],["12255","صابر محمد عبد النبي ابو اليزيد"],["12397","محمد شعبان طلبه عبد السيد"],["12430","مصطفى هشام مصطفى محمد"],["12476","احمد على عبد الله محمد"],["12572","احمد علاء الدين عبد الهادي جمال"],["12635","محمد مجدى على سيف"],["12723","جاد قدرى جاد احمد"],["12884","عمرو مصطفي احمد ابراهيم"],["12892","احمد محمد عبد الهادى السيد"],["12951","مصطفى عادل السيد علي"],["12998","احمد عبد الرازق محمد عبد الرازق"],["13072","عبدالله محمود سعد محمد"],["13076","عبدالله الغريب ابراهيم محمد"],["13084","محمد جمعة السيد محمد"],["13093","احمد زكى محمد زكى ابراهيم"],["13282","مصطفى محمد منصور الصاوى"],["13383","محمود محمد طه مصطفى"],["13389","اسلام مسعود عبد الجواد عبد الهادى"],["13446","مصطفي عبد الفتاح محمد حسانين"],["13523","محمد طارق محمود محمود"],["13553","محمد مصطفى محمد احمدعبد المقصود"],["13579","احمد عبدالواحد احمد ابراهيم"],["13588","شهاب حسنى عبد الفتاح فتح الله"],["13675","محمد ابراهيم مصطفى بكر"],["13742","احمد محمد علاء الدين عبد الفتاح السيد"],["13743","محمد طارق السيد متولى"],["13768","حسام الدين حسن شعبان حموده"],["13818","احمد وجدى محمد كامل"],["13827","موسى جابر عبد الناصر محمد"],["13937","كريم عبد السلام رجب عبد السلام"],["13988","احمد وجيه احمد محمد على"],["14033","ابراهيم صبري ابراهيم زهران"],["14183","احمد عفيفي احمد عفيفي"],["14202","شادي محمود سعيد احمد"],["14231","محمود رافت محمد عمر بهلول"],["14244","احمد قطب عامر احمد"],["14247","مؤمن ايمن عبد المؤمن عبد المنعم عامر"],["14259","محمد صبرى مصطفى يونس"],["14261","احمد حسام الدين حسن ابراهيم"],["14275","هشام عادل مصطفى قطب"],["14329","محمد حسام حلمى محمد اسماعيل"],["14342","عبد الله جمال رزق حامد"],["14409","محمد حسن حافظ أمين"],["14415","محمد ابراهيم عبد المقصود ابو اليزيد"],["14435","احمد محمد محمود خروب"],["14441","كريم احمد السيد حسن"],["14549","سعد حسن سعد عبد الفتاح"],["14571","احمد عبد الباسط محمد ابوزيد"],["14672","محمد ابراهيم عبدالمقصود السيد"],["15024","عمر سعيد عبد الفتاح عمر البدوى"],["15275","محمد الهنداوى ابراهيم محمد الهنداوى"],["15322","محمد عمرو حسن على على الشنبارى"],["15375","محمد ايمن عبد الحميد عبد اللطيف"],["15542","حسن مجدى محروس احمد عبود"],["15553","احمد كامل السيد محمد"],["15558","كريم احمد ابراهيم الجمل"],["15611","محمد اسماعيل صديق عبد الرحمن محمد"],["15644","احمد سعيد انور البشبيشي"],["15684","عمر طارق حسن على"],["15691","محمد عصام محمد السيد"],["15720","مؤمن السيد قاسم"],["15752","عبد الرحمن جوده زكريا المرسى خيرالله"],["15847","محمد اشرف احمد عثمان رستم"],["16208","فهد ابراهيم محمد ابراهيم"],["16311","اسلام محمد شعبان محمد نمر"],["16314","احمد موسى عبد المبدى السمان الشعراوى"],["16336","احمد محمد قطب عبد الواحد"],["16376","علاء عطيه احمد عبدالله"],["16406","احمد حمدى السيد يحيى"],["16437","محمد فريد محمد كمال محمد الشمندى"],["16486","احمد صديق طه طه ابو الوفا"],["16541","احمد سعيد عبد الفتاح عبد العليم"],["16545","يوسف محمد ابراهيم يوسف"],["16574","محمد خميس سليمان حسن"],["16584","رجب الطامى مسعد"],["16599","احمد حسن سعد حسن"],["16630","عبد الرحمن اشرف عبد الرحمن ربيع"],["16634","عمر محمد جابر محمد محمود احمد"],["16654","محمود محمد شحاته"],["16657","عماد محمد رسلان محمود رسلان"],["16678","محمد السيد على محمد"],["16730","مسعد جمال اسماعيل"],["16763","ابراهيم عبدالنبى جعلان"],["16795","عمر عبده محمد امين"],["16825","سمير نصر محمد السيد"],["16861","محمد احمد محمد احمد على"],["16917","مصطفى عصام مصطفى محمود محمد"],["16920","مهند جابر السيد عبد الوهاب"],["16936","محمود صابر فرج قاسم صابر"],["16984","احمد السيد احمد محمود عامر"],["17060","مصطفى سعيد مصطفى كامل احمد"],["17070","كريم حسن احمد بغدادى"],["17091","عبدالله ياسر حامد محمود عشرى"],["17092","مدحت مصطفى احمد مصطفى"],["17093","علي محمد علي الطنبولي"],["17128","عبدالرحمن احمد خطاب عيد محمد"],["17163","محمد صلاح صالح محمد المالطي"],["17167","محمد ياسر ابراهيم احمد"],["17302","محمود محمد عبد العاطي عبد الرحمن"],["17330","عبدالرحمن محمد عبدالمعبود حسن السواح"],["17356","محمد محمود امين محفوظ"],["17360","محمود محمد احمد محمد كعروبه"],["17371","مؤمن علاء رجب عوض"],["17383","محمد شكري فضل بيومي"],["17386","محمود سمير احمد عبدالبارى"],["17410","علاء محمد محمد عبدالكريم اسماعيل"],["17425","محمد حمدي ابو اليزيد"],["17438","محمود محمد السيد عبد الوارث النجار"],["17479","احمد خالد كامل حواش"],["17515","عبدالله سليمان محمد سليمان رمضان"],["17528","محمد احمد مصطفى البسيوني"],["17533","محمد متولي العليمي علي"],["17565","مؤمن عبده ابراهيم احمد عبدالموجود"],["18178","عبدالرحمن مصطفى عبدالفتاح حسن"],["18293","محمد حسين محمد حسين المصرى"],["18322","محمد على حسن السيد الخولى"],["18393","ابراهيم ناصر محمد احمد رزق"],["18449","احمد محمد سعيد ابراهيم معتيق"],["18463","حسام حسن فاهم حسن"],["18492","احمد متولي محمد عبد الرازق"],["18522","احمد عطية محمد بركات"],["18575","احمد عبدالرازق غراب بركات"],["18615","عمر احمد علي حسانين"],["18632","محمود محمد عيد المرسي"],["18659","احمد حماده مختار محمد"],["18668","حسام الدين محمد شحاته محمد عثمان"],["18685","نصر محمد نصر امبابى"],["18706","محمد رضوان محمد محمد"],["18891","محمود محمد عبد الحميد محمد الطناني"],["18897","عبدالرحمن مجدى محمود عبد الحميد"],["18908","حازم محمد محمدين عبدالرحمن حسن"],["18964","ياسين مخلوف احمد ابراهيم سعد"],["19022","احمد محمد عبد القادر السيد"],["19134","طارق محمد ابراهيم ابراهيم"],["19285","احمد السيد حسن مهدي مهدي"],["19380","على طارق على عبدالعاطى"],["19498","عمر ياسر عطية محمود"],["19515","احمد عاصم يوسف منصور عبدالحليم"],["19516","مصطفى هانى عبدالعزيز حسن"],["19541","احمد محمد عبد المحسن الطنطاوى"],["19561","احمد شريف سيد عثمان"],["19633","مروان خالد ابراهيم محمد"],["19643","سامح محمد محمد محمد"],["19649","زياد مصطفي عبد المجيد عقل"],["19669","عبد الرحمن ايمن محمد محمد"],["19679","زغلول ماهر زكى محمد"],["19703","محمد احمد محمد احمد غنيم"],["19746","احمد محمد ابراهيم عبده السيد"],["20085","محمد عبد المنعم محمد كمال"],["20222","مصطفي نجاح محروس عبد الحميد"],["20224","احمد رمضان محمود ابراهيم"],["20237","احمد حمادة جابر محمد مندور"],["20287","طارق حسني محمود عبد المحسن"],["20288","محمود محمد ابراهيم السيد زيدان"],["20289","ابراهيم امين ابراهيم محمد"],["20312","احمد جمال حامد عبد القادر زاهر"],["20313","شادى احمد عبد الحليم عبد الرؤوف"],["20331","محمد ابراهيم عبد العزيز ابراهيم"],["20433","محمود طة محمد شديد"],["20499","اسلام محمد السيد محمد ابراهيم"],["20563","محمد سليمان محمود قنديل علفة"],["20576","احمد محمد نبيل محمد"],["20614","محمد بسيوني محمد علي"],["20620","احمد محمود عوض عبد اللطيف"],["20626","احمد حمدى محمد حسن"],["20734","محمد ابراهيم محمد ابراهيم"],["20744","احمد حسن حسن احمد"],["20762","علاء محمد رسلان محمود رسلان"],["20806","عبد الرحمن احمد عبد اللطيف عبده"],["20811","محمود سمير ابراهيم محمد"],["20812","احمد عماد الدين احمد عبد السلام"],["20815","شريف مجدي عادل محمد"],["20816","مؤمن محمد عباس محمد"],["20818","يوسف محمد عبد الله جوده"],["20819","معتز ابراهيم محمد محمد"],["20826","حسين محمد محمد محمد السملاوي"],["20836","عبد الله محمود فرج علام"],["20837","عمر عصام رجب محمد"],["20843","احمد صلاح ابراهيم خليفة"],["20845","عصام بدرى صابر محمد"],["20862","محمد جوده محمود اسماعيل"],["20872","علي محمد السيد سالم"],["20873","خالد ابراهيم عبد العال عبد الرحيم"],["20880","يحيى خالد حسن قناوي"],["20881","احمد محمد عبد تمام محمد"],["20891","عبد الله محمد عبد المنعم محمود"],["20902","السيد حسان عبده عبد العزيز"],["20903","احمد محمود محروس علي"],["20904","كريم احمد رمضان درويش"],["20910","محمود معاذ عبد الخالق محمد"],["20947","ساجد ابراهيم عطية الشامي"],["20963","محمد اشرف صبري كامل"],["21078","عمر مهدي حسن مهدي"],["21085","احمد ماهر محمد حسن"],["21092","علاء عبد الباعث محمد عبد الله"],["21116","محمد اسامة متولي ابو المعاطي"],["21133","محمد متولي محمد عبد الرازق"],["21140","اسلام مجاهد جمعة اسماعيل"],["21142","محمد ياسر محمد حسين"],["21164","موسى سعد الدين موسى حسين"],["21180","عبد الرحمن موسى سعد موسى"],["21210","عمر اسامه عبد الحميد محمد"],["21215","احمد السيد احمد محمد موسى"],["21290","عماد عبد السلام عبد الحليم"],["21291","حسام مجدي عبد الرؤوف حسن"],["21297","وليد حسن فريد محمد"],["21320","محمد صبرى سعد الله ركابى"],["21369","احمد علاء محمد عبد الوهاب"],["21372","محمود شحاتة السيد محمد صالح"],["21388","مصطفى طارق محمد كامل"],["21393","عمر احمد جوده محمد"],["21416","محمد حافظ عبد المنعم حافظ"],["21534","حمدي احمد حسن متولي"],["21669","حمادة خميس السيد عبد المنعم"],["21743","هيثم مسعد السيد حسن"],["21915","محمد مجدى جلال عبد الصمد"],["22172","عبد الله احمد على عبد العزيز"],["22184","عاطف عوض عاطف عوض"],["22198","محمد ايهاب احمد محمد دغيم"]];
+const MASTER_BRANCHES=["ابو يوسف","الابراهيميه ميني - مخزن ابيس 3 فروع الميني","الإبراهيمية","الإبراهيمية ميني","الأنفوشي","الدخيلة ميني","العجمى ستار مخزن مرتجعات نيو لوجيستيك 21","المحلة الكبرى","النصر","أكتوبر","أمواج - الساحل الشمالي","جاردينيا","دمنهور - الاستاد","دمنهور الأندلس","دمياط الجديدة","روزانا","ستانلى","سموحة","سموحة-ابيس 3 مخزن تكنولوجيا المعلومات","سموحة - مخزن ابيس 1","سيتي سكوير","سيدي بشر ميني","سيدي جابر المحطة","طنطا","طنطا - اوت ليت مول","طنطا - مخازن(منظفات-معلبات)","طنطا - مخزن شوبر","طوسون","عجمي ستار","فلمنج","كفر الدوار","كفر الدوار - مول","مخزن الافوكاتو","مخزن الرحاب الرئيسى","مخزن دمياط الجديدة المركزى","مدينة الرحاب","مدينة بدر","مصنع المخبوزات الجديد - العجمي ستار","مطروح - مخزن علم الروم","ملك حفنى","نيس 2","هانوفيل","مدينة الشيخ زايد","هانوفيل - ثلاجة ام زغيو","كفر الدوار - مصنع كفر الدوار المركزي","هانوفيل - مخزن ام زغيو","عجمى ستار - مصنع المخبوزات المركزي","سموحة - مخزن مينا البصل","فلمنج - ابيس 4 استيراد","جاردينا - مخزن ابيس 2","مطروح - مخزن بدر","فلمنج - مخزن الكمبيوتر المركزي"];
+let mState={kind:'user',target:'gate'};
+function loadCustomList(k){try{const a=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function saveCustomList(k,a){try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}}
+function getAllUsers(){
+  const cust=loadCustomList('rs-custom-users');
+  const map=new Map();
+  MASTER_USERS.forEach(u=>map.set(String(u[0]),{code:String(u[0]),name:String(u[1]),custom:false}));
+  cust.forEach(u=>{if(u&&u[0])map.set(String(u[0]),{code:String(u[0]),name:String(u[1]||''),custom:true})});
+  return [...map.values()];
+}
+function getAllBranches(){
+  const cust=loadCustomList('rs-custom-branches');
+  const map=new Map();
+  MASTER_BRANCHES.forEach(b=>map.set(nz(b),{name:String(b),custom:false}));
+  cust.forEach(b=>{const s=clean(b);if(s)map.set(nz(s),{name:s,custom:true})});
+  return [...map.values()];
+}
+function parseUserVal(v){
+  const s=clean(v);
+  if(!s)return{code:'',name:'',label:''};
+  const m=s.match(/^(\d+)\s*(?:[-–—|]\s*(.*))?$/);
+  if(m){
+    const code=m[1],nm=clean(m[2]||'');
+    if(nm)return{code,name:nm,label:code+' - '+nm};
+    const f=getAllUsers().find(u=>u.code===code);
+    return{code,name:f?f.name:'',label:f?code+' - '+f.name:code};
+  }
+  return{code:'',name:s,label:s};
+}
+function syncGateBtns(){
+  const ub=$('fUserBtn'),tb=$('fToBtn');
+  if(ub){
+    const u=parseUserVal($('fUser').value);
+    const mn=ub.querySelector('.pkbtn-main'),sb=ub.querySelector('.pkbtn-sub');
+    if(u.code){mn.textContent=u.code;mn.classList.remove('ph');if(u.name){sb.textContent=u.name;sb.classList.remove('hidden')}else{sb.textContent='';sb.classList.add('hidden')}}
+    else if(u.name){mn.textContent=u.name;mn.classList.remove('ph');sb.textContent='';sb.classList.add('hidden')}
+    else{mn.textContent='ابحث واختر';mn.classList.add('ph');sb.textContent='';sb.classList.add('hidden')}
+  }
+  if(tb){
+    const br=clean($('fTo').value);
+    const mn=tb.querySelector('.pkbtn-main');
+    if(br){mn.textContent=br;mn.classList.remove('ph')}else{mn.textContent='اختر الفرع';mn.classList.add('ph')}
+  }
+}
+function openMaster(kind,target){
+  mState={kind,target:target||'gate'};
+  const isU=kind==='user';
+  $('mTitle').textContent=isU?'اختيار كود المستلم':'اختيار الفرع المستلم';
+  $('mSearch').placeholder=isU?'ابحث بالكود أو باسم الموظف...':'ابحث باسم الفرع أو المخزن...';
+  $('mSearch').value='';
+  $('mAddToggle').textContent=isU?'➕ إضافة اسم وكود جديد':'➕ إضافة فرع جديد';
+  show('mAddUserFlds',isU);
+  show('mAddBrFlds',!isU);
+  show('mAddBox',false);
+  $('mAddErr').textContent='';
+  renderMaster();
+  show('masterM');
+  setTimeout(()=>{try{$('mSearch').focus()}catch(e){}},120);
+}
+function closeMaster(){show('masterM',false);show('mAddBox',false)}
+function toggleMasterAdd(prefill){
+  const open=prefill!==undefined?true:$('mAddBox').classList.contains('hidden');
+  show('mAddBox',open);
+  $('mAddErr').textContent='';
+  if(!open)return;
+  const q=clean(prefill!==undefined?prefill:'');
+  if(mState.kind==='user'){
+    $('mNewCode').value=/^\d+$/.test(q)?q:'';
+    $('mNewName').value=q&&!/^\d+$/.test(q)?q:'';
+    setTimeout(()=>($('mNewCode').value?$('mNewName'):$('mNewCode')).focus(),60);
+  }else{
+    $('mNewBr').value=q;
+    setTimeout(()=>$('mNewBr').focus(),60);
+  }
+}
+function curMasterVal(){
+  if(mState.kind==='user'){
+    const raw=mState.target==='edit'?$('eUser').value:$('fUser').value;
+    return parseUserVal(raw).code||clean(raw);
+  }
+  return clean(mState.target==='edit'?$('eTo').value:$('fTo').value);
+}
+function renderMaster(){
+  const isU=mState.kind==='user';
+  const q=nz($('mSearch').value);
+  const tokens=q?q.split(/\s+/).filter(Boolean):[];
+  const curVal=curMasterVal();
+  const list=isU?getAllUsers():getAllBranches();
+  const matched=list.filter(item=>{
+    if(!tokens.length)return true;
+    if(isU){const hay=nz(item.code+' '+item.name);return tokens.every(t=>hay.includes(t)||item.code.includes(t))}
+    const hay=nz(item.name);return tokens.every(t=>hay.includes(t));
+  });
+  // Float currently selected item to top
+  matched.sort((a,b)=>{
+    const as=isU?(a.code===curVal):(nz(a.name)===nz(curVal));
+    const bs=isU?(b.code===curVal):(nz(b.name)===nz(curVal));
+    if(as!==bs)return as?-1:1;
+    if(a.custom!==b.custom)return a.custom?-1:1;
+    return 0;
+  });
+  $('mCount').textContent=matched.length+(isU?' مستلم':' فرع');
+  if(!matched.length){
+    const rawQ=clean($('mSearch').value);
+    $('mList').innerHTML=`<div class="mp-empty">لا توجد نتائج مطابقة.<br><button type="button" class="btn btn-pri btn-sm" style="margin-top:.65rem;min-height:40px" onclick="toggleMasterAdd(${JSON.stringify(rawQ).replace(/"/g,'&quot;')})">➕ إضافة "${esc(rawQ)}" كـ ${isU?'مستلم جديد':'فرع جديد'}</button></div>`;
+    return;
+  }
+  const cap=100;
+  const rows=matched.slice(0,cap).map(item=>{
+    if(isU){
+      const on=item.code===curVal;
+      const val=item.code+' - '+item.name;
+      return `<div class="mp-row${on?' on':''}" role="button" tabindex="0" onclick="pickMaster(${JSON.stringify(val).replace(/"/g,'&quot;')})"><div class="mp-row-main"><span class="mp-code">${esc(item.code)}</span><span class="mp-nm">${esc(item.name)}</span>${item.custom?'<span class="mp-tag">مُضاف</span>':''}</div>${item.custom?`<button type="button" class="mp-del" title="حذف" onclick="deleteMasterCustom('user',${JSON.stringify(item.code).replace(/"/g,'&quot;')},event)">🗑</button>`:(on?'<span class="mp-chk">✓</span>':'')}</div>`;
+    }else{
+      const on=nz(item.name)===nz(curVal);
+      return `<div class="mp-row${on?' on':''}" role="button" tabindex="0" onclick="pickMaster(${JSON.stringify(item.name).replace(/"/g,'&quot;')})"><div class="mp-row-main"><span class="mp-nm">${esc(item.name)}</span>${item.custom?'<span class="mp-tag">مُضاف</span>':''}</div>${item.custom?`<button type="button" class="mp-del" title="حذف" onclick="deleteMasterCustom('branch',${JSON.stringify(item.name).replace(/"/g,'&quot;')},event)">🗑</button>`:(on?'<span class="mp-chk">✓</span>':'')}</div>`;
+    }
+  }).join('');
+  const more=matched.length>cap?`<div class="mp-empty" style="padding:.55rem">يُعرض أول ${cap} من ${matched.length} — اكتب في البحث لتضييق النتائج.</div>`:'';
+  $('mList').innerHTML=rows+more;
+}
+function pickMaster(val){
+  if(mState.target==='edit'){
+    if(mState.kind==='user')$('eUser').value=val;
+    else $('eTo').value=val;
+  }else{
+    if(mState.kind==='user'){$('fUser').value=val;if(isPinned())savePref('user',val)}
+    else{$('fTo').value=val;if(isPinned())savePref('to',val)}
+    syncGateBtns();
+  }
+  closeMaster();
+  try{beep('ok')}catch(e){}
+}
+function saveMasterNew(){
+  $('mAddErr').textContent='';
+  if(mState.kind==='user'){
+    const code=clean($('mNewCode').value).replace(/\s+/g,'');
+    const name=clean($('mNewName').value);
+    if(!code){$('mAddErr').textContent='اكتب الكود أولًا.';$('mNewCode').focus();return}
+    if(!name){$('mAddErr').textContent='اكتب اسم المستلم.';$('mNewName').focus();return}
+    const cust=loadCustomList('rs-custom-users').filter(u=>String(u[0])!==code);
+    cust.unshift([code,name]);
+    saveCustomList('rs-custom-users',cust);
+    pickMaster(code+' - '+name);
+    toast('✓ تمت إضافة '+code+' - '+name+' واختياره',false);
+  }else{
+    const br=clean($('mNewBr').value);
+    if(!br){$('mAddErr').textContent='اكتب اسم الفرع.';$('mNewBr').focus();return}
+    const exists=getAllBranches().find(b=>nz(b.name)===nz(br));
+    if(exists){pickMaster(exists.name);toast('الفرع موجود بالفعل وتم اختياره',false);return}
+    const cust=loadCustomList('rs-custom-branches');
+    cust.unshift(br);
+    saveCustomList('rs-custom-branches',cust);
+    pickMaster(br);
+    toast('✓ تمت إضافة فرع '+br+' واختياره',false);
+  }
+}
+function deleteMasterCustom(kind,key,ev){
+  if(ev)ev.stopPropagation();
+  if(kind==='user'){
+    const cust=loadCustomList('rs-custom-users').filter(u=>String(u[0])!==String(key));
+    saveCustomList('rs-custom-users',cust);
+  }else{
+    const cust=loadCustomList('rs-custom-branches').filter(b=>nz(b)!==nz(key));
+    saveCustomList('rs-custom-branches',cust);
+  }
+  renderMaster();
+  toast('تم حذف الإضافة المخصصة',false);
+}
 loadPrefs();
 refreshArchBadge();
 restore();
 /* ---------- Official Update Checker (Offline-First) ---------- */
-const APP_VER='3.2.3',APP_CODE=323;
+const APP_VER='3.3.0',APP_CODE=330;
 const IS_APK=!!(window.AndroidShare);
 function getAppCode(){
   try{if(window.AndroidApp&&AndroidApp.getVersionCode){const c=+AndroidApp.getVersionCode();if(c>0)return c}}catch(e){}

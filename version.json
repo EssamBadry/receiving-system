@@ -1,10 +1,10 @@
 {
-  "version": "3.2.3",
-  "versionCode": 323,
-  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.2.3.apk",
-  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.2.3.apk",
+  "version": "3.3.0",
+  "versionCode": 330,
+  "apkUrl": "https://essambadry.github.io/receiving-system/Receiving-System-3.3.0.apk",
+  "apkFallbackUrl": "https://receiving-system.pages.dev/Receiving-System-3.3.0.apk",
   "webUrl": "https://essambadry.github.io/receiving-system/",
-  "notes": "إصلاح فتح الطباعة والتقارير داخل تطبيق الأندرويد (تضمين محرك طباعة أبيض مرفق بالشاشة)، وإصلاح ظهور شعار 1948 بجانب فتح .... ماركت في معاينة الطباعة على الموقع والأبلكيشن.",
+  "notes": "إضافة قائمة بحث واختيار ذكية أوفلاين من الشيت لـ كود المستلم والاسم (404 موظف) والفرع المستلم (52 فرع) مع تثبيت الاختيارات للمرات القادمة وإمكانية إضافة وحذف مستلم أو فرع جديد.",
   "force": false,
-  "releasedAt": "2026-12-31"
+  "releasedAt": "2027-01-01"
 }
